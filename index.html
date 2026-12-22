@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hasiru Link Bank</title>
+<meta name="claude:search" content="A team list of links: sheets, forms, folders, videos and articles in one table. People search, filter from the column headings, open or share a link, and add a new one with its name and project. Green and soil colours. Also called link directory or link register.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24452a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Mukta:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --leafd:#24452a;--leaf:#4f8a3e;--sprout:#a9d06e;--soil:#5e4029;
+  --bg:light-dark(#e7dcc8,#1b130c);--card:light-dark(#fffdf8,#291d13);--head:light-dark(#dcebc4,#2f4a2b);
+  --ink:light-dark(#2b1d13,#f3e9da);--soft:light-dark(#6a5442,#c3b09a);--line:light-dark(#ddcfb8,#443223);
+  --go:light-dark(#356b28,#a9d06e);--goink:light-dark(#fff,#1c2f16);--bad:light-dark(#a3301c,#ff9f8a);--new:light-dark(#eef6df,#34452a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Mukta,"Noto Sans Kannada",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--sprout);outline-offset:2px}
+[hidden]{display:none!important}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{min-height:46px;padding:8px 18px;border-radius:14px 14px 14px 4px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--go);color:var(--goink)}
+.btn.quiet{background:transparent;color:var(--go);box-shadow:inset 0 0 0 2px var(--go)}
+
+/* top */
+header{background:var(--leafd);color:#f4f9ea;padding:14px max(16px,calc((100% - 1240px)/2)) 14px;position:relative;overflow:hidden;flex:none}
+header .art{position:absolute;right:0;bottom:0;height:100%;opacity:.28;pointer-events:none}
+.top{display:flex;align-items:center;gap:12px;position:relative}
+.top h1{font-size:clamp(25px,4vw,34px)}
+.top p{margin:3px 0 0;font-size:15px;color:#d3e4bd}
+.top .me{margin-left:auto;width:44px;height:44px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;flex:none}
+.tools{display:flex;gap:10px;margin-top:12px;position:relative}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#fffdf8;color:#2b1d13;border-radius:26px;padding:0 6px 0 16px;height:52px}
+.search:focus-within{box-shadow:0 0 0 3px var(--sprout)}
+.search input{flex:1;border:0;background:none;outline:0;height:100%;font-size:17px}
+.search input::placeholder{color:#75614f}
+.search input::-webkit-search-cancel-button{display:none}
+.search button{width:40px;height:40px;display:grid;place-items:center}
+.add{background:var(--sprout);color:#1c2f16;height:52px;font-size:17px;padding:0 22px;border-radius:26px 26px 26px 6px;white-space:nowrap}
+.bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:8px max(16px,calc((100% - 1240px)/2));font-size:15px;color:var(--soft);flex:none}
+.bar .when{margin-left:auto}
+.bar .wait{background:var(--soil);color:#fff;border-radius:16px;padding:5px 14px;font-weight:700;min-height:34px}
+.chip{background:var(--head);color:var(--ink);border-radius:16px;min-height:34px;padding:4px 8px 4px 13px;display:inline-flex;align-items:center;gap:4px}
+.chip svg{width:16px;height:16px}
+
+/* table */
+.wrap{flex:1;overflow:auto;margin:0 max(16px,calc((100% - 1240px)/2)) 16px;background:var(--card);border-radius:18px 18px 18px 5px;overscroll-behavior:contain}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:880px}
+th{position:sticky;top:0;z-index:3;background:var(--head);text-align:left;padding:0;font-weight:700;border-bottom:2px solid var(--leaf);white-space:nowrap}
+th button,th span{display:flex;align-items:center;gap:6px;width:100%;min-height:50px;padding:6px 12px;font-weight:700;text-align:left}
+th svg.i{width:16px;height:16px;opacity:.65}
+th.on button{color:var(--go)}th.on svg.i{opacity:1;fill:currentColor}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr:hover td{background:var(--new)}
+td.n{color:var(--soft);font-variant-numeric:tabular-nums;text-align:center}th.n span,th.n button{justify-content:center}
+td.name{font-weight:500;font-size:17px;line-height:1.3;overflow-wrap:anywhere;min-width:170px}
+td.date{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.date small{display:block;font-size:14px;color:var(--soft)}
+td.type{white-space:nowrap}td.type div{display:flex;align-items:center;gap:8px}
+td.act,th.act{position:sticky;background:var(--card);width:64px;padding:6px 4px;text-align:center}
+th.act{background:var(--head);z-index:4;padding:0}th.act span{justify-content:center;padding:6px 2px}
+.op{right:64px}.sh{right:0}
+td.act a,td.act button{width:46px;height:46px;display:inline-grid;place-items:center;border-radius:13px 13px 13px 4px;color:var(--go)}
+td.op a{background:var(--go);color:var(--goink)}
+td.sh button{box-shadow:inset 0 0 0 2px var(--go)}
+tr.new td{background:var(--new)}
+.pend{display:inline-block;font-size:14px;font-weight:700;color:var(--go)}.pend.err{color:var(--bad)}
+.t-Sheet{color:light-dark(#1b7a3d,#7ed79a)}.t-Doc{color:light-dark(#2559b8,#9dbffb)}.t-Slides{color:light-dark(#a86400,#ffc867)}.t-Form{color:light-dark(#6b3fa8,#cdb0ff)}.t-Drive{color:light-dark(#7a6100,#f0d568)}.t-Video{color:light-dark(#b3261e,#ff9c92)}.t-Read{color:light-dark(#0f6b6b,#7fd6d2)}.t-Web{color:light-dark(#8a4b20,#eab083)}
+.empty{padding:48px 20px;text-align:center;color:var(--soft)}.empty b{display:block;font:600 22px Fraunces,serif;color:var(--ink);margin-bottom:6px}.empty .btn{margin-top:14px}
+@media(max-width:640px){
+  header{padding:12px 14px}.top p{font-size:14px}
+  .tools{gap:8px}.add{padding:0 16px;font-size:16px}
+  .wrap{margin:0 8px 8px}.bar{padding:7px 14px;font-size:14px}
+  table{min-width:760px}td{padding:8px}th button,th span{padding:6px 8px;min-height:46px}
+  .n{width:44px}th.n svg.i{display:none}td.name{font-size:16px;min-width:0;width:150px;max-width:150px}
+  td.act,th.act{width:52px;padding:4px 3px}.op{right:52px}td.act a,td.act button{width:44px;height:44px}th.act span{font-size:14px}
+}
+
+/* dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:var(--card);width:min(560px,100%);max-width:100%;border-radius:22px 22px 22px 6px;max-height:min(92dvh,820px);overflow:auto}
+dialog::backdrop{background:#150e08b3}
+dialog .in{padding:20px 22px 24px}
+.dh{display:flex;align-items:start;gap:12px;margin-bottom:4px}.dh h2{font-size:26px;flex:1;padding-top:6px;overflow-wrap:anywhere}
+.x{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;margin:-4px -8px 0 0}
+.fld{display:block;margin-top:14px}.fld>b,.lab{display:block;font-weight:700;margin-bottom:5px}
+.fld input,.other{width:100%;height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:0 14px;font-size:17px}
+.fld input:focus,.other:focus{outline:0;border-color:var(--leaf)}
+.hint{color:var(--soft);font-size:15px;margin:4px 0 0}
+.err{color:var(--bad);font-weight:500;margin:5px 0 0;font-size:15px}.err:empty{display:none}
+.det{display:flex;align-items:center;gap:8px;margin-top:7px;font-weight:700}
+.swap{min-height:44px;margin-left:auto;padding:0 6px;color:var(--go);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.note{background:var(--new);border-radius:12px 12px 12px 4px;padding:10px 13px;margin:12px 0 0;font-size:15px}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks button{min-height:44px;padding:6px 14px;border-radius:14px 14px 14px 4px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.picks button[aria-pressed=true]{background:var(--go);color:var(--goink);box-shadow:none;font-weight:700}
+.other{margin-top:8px}
+.go{width:100%;margin-top:20px;min-height:54px;font-size:18px}
+.sec{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.ways .btn{padding:8px 10px}
+.opts label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.opts input{width:22px;height:22px;accent-color:var(--leaf);flex:none}
+.opts label span:last-child{margin-left:auto;color:var(--soft)}
+.row{display:flex;gap:10px;margin-top:16px}.row .btn{flex:1}
+.w{padding:12px 0;border-bottom:1px solid var(--line)}.w b{overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;background:var(--leafd);color:#fff;border-radius:16px 16px 16px 5px;padding:11px 18px;font-weight:500;box-shadow:0 6px 24px #0006;z-index:20;width:max-content;max-width:calc(100% - 32px)}
+@media(max-width:640px){dialog{margin:auto 0 0;width:100%;border-radius:22px 22px 0 0}dialog .in{padding:16px 16px 22px}}
+@media(prefers-reduced-motion:no-preference){.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}@keyframes sway{0%,50%,100%{rotate:0deg}25%{rotate:3deg}75%{rotate:-3deg}}dialog[open]{animation:up .2s ease-out}@keyframes up{from{translate:0 18px;opacity:0}}}
+</style>
+</head>
+<body>
+<header>
+  <svg class="art" viewBox="0 0 420 130" aria-hidden="true"><path d="M0 130Q210 96 420 120V130Z" fill="#a9d06e"/>
+    <g fill="#a9d06e"><g class="sway"><path d="M118 112V74" stroke="#a9d06e" stroke-width="4"/><path d="M118 80c-3-22-19-30-38-28 1 20 16 30 38 28ZM118 76c2-20 16-29 34-28-1 19-14 29-34 28Z"/></g>
+    <g class="sway"><path d="M232 108V46" stroke="#a9d06e" stroke-width="5"/><path d="M232 56c-4-30-26-41-52-38 1 27 22 41 52 38ZM232 50c3-27 22-39 47-38-1 26-19 39-47 38Z"/></g>
+    <g class="sway"><path d="M340 114V80" stroke="#a9d06e" stroke-width="4"/><path d="M340 86c-3-20-17-28-35-26 1 18 15 28 35 26ZM340 82c2-18 14-27 31-26 0 17-12 27-31 26Z"/></g></g></svg>
+  <div class="top"><div><h1>Hasiru Link Bank</h1><p>Every link we need, in one place</p></div>
+    <button class="me" id="me" aria-label="My details"><svg class="i"><use href="#i-me"/></svg></button></div>
+  <div class="tools">
+    <label class="search"><svg class="i"><use href="#i-find"/></svg><input id="q" type="search" placeholder="Search links" aria-label="Search by name, project or type" autocomplete="off" enterkeyhint="search"><button id="qx" type="button" aria-label="Clear search" hidden><svg class="i"><use href="#i-x"/></svg></button></label>
+    <button class="btn add" id="add"><svg class="i"><use href="#i-plus"/></svg>Add link</button>
+  </div>
+</header>
+<div class="bar" id="bar"><span id="count"></span><span id="chips" style="display:contents"></span><button class="wait" id="wait" hidden></button><span class="when" id="when" role="status"></span></div>
+<main class="wrap" id="wrap" tabindex="-1">
+  <table>
+    <thead><tr id="heads"></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="empty" hidden></div>
+</main>
+
+<dialog id="dMe"><form class="in" id="fMe" novalidate>
+  <div class="dh"><h2 id="meT">Welcome</h2><button type="button" class="x" data-close id="meX" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="hint" id="meP">Enter your details once. This gadget will remember you, so you won't be asked again.</p>
+  <label class="fld"><b>Your name</b><input id="mName" autocomplete="name" maxlength="60"></label>
+  <label class="fld"><b>Phone number</b><input id="mPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="18"></label>
+  <label class="fld"><b>Email</b><input id="mEmail" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+  <label class="fld" id="codeF" hidden><b>Access code</b><input id="mCode" inputmode="numeric" autocomplete="off" maxlength="20"></label>
+  <p class="err" id="meErr" role="alert"></p>
+  <button class="btn go" id="meGo">Continue</button>
+</form></dialog>
+
+<dialog id="dAdd"><form class="in" id="fAdd" novalidate>
+  <div class="dh"><h2>Add a link</h2><button type="button" class="x" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <p class="note">Please don't add important or confidential sheets here. Keep every file's sharing on Restricted; its owner gives access when someone asks.</p>
+  <label class="fld"><b>Your name</b><input id="aBy" maxlength="60" autocomplete="off"></label><p class="err" id="eBy"></p>
+  <label class="fld"><b>Paste the link</b><input id="aUrl" type="url" inputmode="url" placeholder="https://" maxlength="2000" autocomplete="off"></label>
+  <div class="det" id="det" hidden></div><p class="err" id="eUrl"></p>
+  <label class="fld"><b>Link or form name</b><input id="aName" maxlength="120" autocomplete="off"></label><p class="err" id="eName"></p>
+  <div class="fld"><b id="pLab">Project name</b><div class="picks" id="picks" role="group" aria-labelledby="pLab"></div>
+    <input class="other" id="aOther" placeholder="Type the project name" aria-label="Project name" maxlength="60" hidden></div><p class="err" id="ePro"></p>
+  <button class="btn go">Add link</button>
+</form></dialog>
+
+<dialog id="dShare"><div class="in" id="share"></div></dialog>
+<dialog id="dFilter"><div class="in" id="filter"></div></dialog>
+<dialog id="dWait"><div class="in" id="waiting"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<svg hidden><defs>
+<symbol id="i-find" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-me" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="17" cy="5.5" r="2.6"/><circle cx="17" cy="18.5" r="2.6"/><path d="m8.3 10.7 6.4-3.8M8.3 13.3l6.4 3.8"/></symbol>
+<symbol id="i-Sheet" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h16M4 15h16M10 4v16"/></symbol>
+<symbol id="i-Doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></symbol>
+<symbol id="i-Slides" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM12 16v5M8 21h8"/></symbol>
+<symbol id="i-Form" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 8l1 1 2-2M8 14l1 1 2-2M14 8h2M14 14h2"/></symbol>
+<symbol id="i-Drive" viewBox="0 0 24 24"><path d="M3 6h6l2 3h10v10H3z"/></symbol>
+<symbol id="i-Video" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+<symbol id="i-Read" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></symbol>
+<symbol id="i-Web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 6 6 12 0 18M12 3c-6 6-6 12 0 18"/></symbol>
+</defs></svg>
+
+<script src="outbox.js"></script>
+<script>
+{
+'use strict';
+const APP_VERSION = '1.1';
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbxXSfDYSJkouIVe6-_BPCd2xyVf0e6Vh4DsXuNkqP82ht362UeSNwTWdDfLbc7Xlp3x/exec';   // the backend's address; never changes
+const DEMO = !EXEC_URL;
+const P = DEMO ? 'hl-demo-' : 'hl-';      // names of the copies kept on this gadget
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const mem = {
+  get(k) { try { return JSON.parse(localStorage.getItem(P + k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch {} }
+};
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+const clean = s => s.replace(/\s+/g, ' ').trim();
+
+/* ---------- Link type and sameness: same rules as Code.gs ---------- */
+function linkType(url) {
+  const m = String(url).match(/^https?:\/\/([^\/?#:]+)([^?#]*)/i);
+  if (!m) return 'Web Form';
+  const host = m[1].toLowerCase(), path = m[2];
+  if (host === 'forms.gle') return 'Google Form';
+  if (host === 'docs.google.com') {
+    if (/\/spreadsheets\//.test(path)) return 'Google Sheet';
+    if (/\/document\//.test(path)) return 'Google Doc';
+    if (/\/presentation\//.test(path)) return 'Google Slides';
+    if (/\/forms\//.test(path)) return 'Google Form';
+    if (/\/file\//.test(path)) return 'Drive File';
+  }
+  if (host === 'drive.google.com') return /\/folders\//.test(path) ? 'Drive Folder' : 'Drive File';
+  if (/(^|\.)(youtube\.com|youtube-nocookie\.com)$|^youtu\.be$/.test(host)) return 'YouTube';
+  if (isArticle(host, path)) return 'Article';
+  return 'Web Form';
+}
+/** A web link that looks like something to read: known reading sites, or words like /blog/ or /2026/12/ in the address. */
+function isArticle(host, path) {
+  return /(^|\.)(wikipedia\.org|medium\.com|substack\.com|blogspot\.[a-z.]+|wordpress\.com|thehindu\.com|indianexpress\.com|hindustantimes\.com|deccanherald\.com|timesofindia\.indiatimes\.com|prajavani\.net|vijaykarnataka\.com|thebetterindia\.com|downtoearth\.org\.in|mongabay\.com|bbc\.com|bbc\.co\.uk|theguardian\.com|nytimes\.com|nature\.com|sciencedirect\.com|researchgate\.net)$/.test(host) && path.length > 1 ||
+    /\/(articles?|blogs?|news|story|stories|posts?|wisdom)\/./i.test(path) || /\/20\d\d\/\d\d?\//.test(path);
+}
+function linkKey(url) {
+  const u = String(url).trim();
+  const f = u.match(/^https?:\/\/(?:docs|drive)\.google\.com\/.*?(?:\/d\/(?!e\/)|\/folders\/|[?&]id=)([\w-]{15,})/i);
+  if (f) { const g = u.match(/[?#&]gid=(\d+)/); return 'g:' + f[1] + (g && g[1] !== '0' ? ':' + g[1] : ''); }
+  const parts = u.replace(/^https?:\/\/(www\.)?/i, '').split('#'), q = parts[0].split('?');
+  const query = (q[1] || '').split('&').filter(p => p && !/^(utm_\w+|usp|si|fbclid|gclid)=/i.test(p)).sort().join('&');
+  const slash = q[0].indexOf('/'), host = (slash < 0 ? q[0] : q[0].slice(0, slash)).toLowerCase();
+  return host + (slash < 0 ? '' : q[0].slice(slash)).replace(/\/+$/, '') + (query ? '?' + query : '') + (parts[1] ? '#' + parts[1] : '');
+}
+const typeIcon = t => t.includes('Sheet') ? 'Sheet' : t.includes('Doc') ? 'Doc' : t.includes('Slides') ? 'Slides' : t === 'Google Form' ? 'Form' : t.startsWith('Drive') ? 'Drive' : t === 'YouTube' ? 'Video' : t === 'Article' ? 'Read' : 'Web';
+const typeHtml = t => `<span class="t-${typeIcon(t)}" style="display:inline-flex">${ico(typeIcon(t))}</span>${esc(t)}`;
+const safeUrl = u => /^https?:\/\//i.test(u) ? u : '#';
+function fixUrl(s) {
+  s = s.trim();
+  if (s && !/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s;
+  try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') && !/\s/.test(s) && !u.username ? s : ''; } catch { return ''; }
+}
+
+/* ---------- Talking to the backend ---------- */
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function call(body) {                // throws only when there is no answer (no internet)
+  if (DEMO) return demo(body);
+  const stop = new AbortController(), t = setTimeout(() => stop.abort(), 45000);
+  try { return await (await fetch(EXEC_URL, { method: 'POST', body: JSON.stringify(body), signal: stop.signal })).json(); }
+  finally { clearTimeout(t); }
+}
+async function ask(body) {                 // quiet retry when Google is busy: after 1.5 s and 3 s
+  for (const wait of [1500, 3000, 0]) {
+    let a = null;
+    try { a = await call(body); } catch {}
+    if (a && a.code !== 'BUSY') return a;
+    if (!wait || !navigator.onLine) return a || { ok: false, code: 'OFFLINE', error: 'No internet. Please try again when you are connected.' };
+    await pause(wait);
+  }
+}
+
+/* ---------- What the page knows ---------- */
+let list = mem.get('list') || { links: [], projects: [] }, updated = mem.get('at') || 0;
+let token = mem.get('token'), queue = [], busy = false, sending = false, again = false, needsMe = false, fresh = '';
+const F = { sort: 'n', dir: 1, name: '', date: '', from: '', to: '', type: [], project: [] };
+let shown = 150;
+
+const COLS = [['n', 'Sl. No.'], ['name', 'Link / Form Name'], ['at', 'Added Date'], ['type', 'Type'], ['project', 'Project Name'], ['', 'Open'], ['', 'Share']];
+const DATES = { today: 'Today', week: 'Last 7 days', month: 'Last 30 days', year: 'This year', pick: 'Choose dates' };
+const day = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+
+function allRows() {
+  const have = new Set(list.links.map(l => l.id));
+  let n = list.links.reduce((m, l) => Math.max(m, l.n), 0);
+  return list.links.concat(queue.filter(q => !have.has(q.id)).map(q =>
+    ({ id: q.id, n: q.error ? '' : ++n, name: q.name, at: new Date(q.at).toISOString(), type: q.type || linkType(q.url), project: q.project, url: q.url, wait: q.error ? 'err' : 'wait' })));
+}
+function dateOk(at) {
+  if (!F.date) return true;
+  if (!at) return false;
+  const d = day(new Date(at)), ago = n => { const x = new Date(); x.setDate(x.getDate() - n); return day(x); };
+  if (F.date === 'today') return d === ago(0);
+  if (F.date === 'week') return d >= ago(6);
+  if (F.date === 'month') return d >= ago(29);
+  if (F.date === 'year') return d.slice(0, 4) === ago(0).slice(0, 4);
+  return (!F.from || d >= F.from) && (!F.to || d <= F.to);
+}
+const low = s => String(s).toLowerCase();
+function view() {
+  const words = low($('q').value).split(/\s+/).filter(Boolean);
+  const r = allRows().filter(l => {
+    const hay = low([l.name, l.project, l.type, l.url, l.at && new Date(l.at).toLocaleDateString('en-GB')].join(' '));
+    return words.every(w => hay.includes(w)) && low(l.name).includes(low(F.name)) && dateOk(l.at) &&
+      (!F.type.length || F.type.includes(l.type)) && (!F.project.length || F.project.includes(l.project));
+  });
+  const k = F.sort;
+  return r.sort((a, b) => F.dir * (k === 'n' ? (a.n || 1e9) - (b.n || 1e9) : String(a[k]).localeCompare(String(b[k]), 'en', { numeric: true, sensitivity: 'base' })) || a.n - b.n);
+}
+
+/* ---------- Drawing ---------- */
+function drawHeads() {
+  const on = { name: F.name, at: F.date, type: F.type.length, project: F.project.length };
+  $('heads').innerHTML = COLS.map(([k, t], i) => {
+    const cls = i === 0 ? 'n' : i === 5 ? 'act op' : i === 6 ? 'act sh' : '';
+    const sort = k && F.sort === k ? ` aria-sort="${F.dir > 0 ? 'ascending' : 'descending'}"` : '';
+    return `<th scope="col" class="${cls}${on[k] ? ' on' : ''}"${sort}>` + (k ? `<button data-f="${k}" aria-haspopup="dialog" aria-label="${t}: filter and sort">${t}${ico('filter')}</button>` : `<span>${t}</span>`) + '</th>';
+  }).join('');
+}
+function draw() {
+  const rows = view(), total = allRows().length;
+  $('rows').innerHTML = rows.slice(0, shown).map(l => {
+    const d = l.at ? new Date(l.at) : null, st = l.wait === 'err' ? 'Not added. See “Needs your attention” above' : l.wait ? (navigator.onLine ? 'Saving…' : 'Waiting for internet') : '';
+    return `<tr data-id="${esc(l.id)}"${l.id === fresh ? ' class="new"' : ''}><td class="n">${l.n}</td>
+<td class="name">${esc(l.name)}${st ? `<br><span class="pend ${l.wait === 'err' ? 'err' : ''}">${st}</span>` : ''}</td>
+<td class="date">${d ? d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + `<small>${d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}</small>` : ''}</td>
+<td class="type"><div>${typeHtml(l.type)}</div></td><td>${esc(l.project)}</td>
+<td class="act op"><a href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener" aria-label="Open ${esc(l.name)}">${ico('open')}</a></td>
+<td class="act sh"><button data-share aria-label="Share ${esc(l.name)}">${ico('share')}</button></td></tr>`;
+  }).join('');
+  $('empty').hidden = rows.length > 0;
+  if (!rows.length) $('empty').innerHTML = total ? '<b>No link matches</b>Try another word, or clear the filters.<br><button class="btn quiet" data-clear>Clear search and filters</button>'
+    : busy ? '<b>Getting the links…</b>' : '<b>No links yet</b>Tap Add link to save the first one.';
+  $('count').textContent = rows.length === total ? `${total} ${total === 1 ? 'link' : 'links'}` : `${rows.length} of ${total} links`;
+  const c = [];
+  if (F.name) c.push(['name', 'Name: ' + F.name]);
+  if (F.date) c.push(['date', F.date === 'pick' ? [F.from, F.to].map(s => s.split('-').reverse().join('/')).join(' to ') : DATES[F.date]]);
+  F.type.forEach(t => c.push(['type', t])); F.project.forEach(t => c.push(['project', t]));
+  $('chips').innerHTML = c.map(([k, t]) => `<button class="chip" data-k="${k}" data-v="${esc(t)}" aria-label="Remove filter ${esc(t)}">${esc(t)}${ico('x')}</button>`).join('');
+  $('wait').hidden = !queue.length;
+  const bad = queue.filter(q => q.error).length;
+  $('wait').textContent = bad ? `Needs your attention (${bad})` : navigator.onLine ? `Saving (${queue.length})` : `Waiting for internet (${queue.length})`;
+  $('when').textContent = DEMO ? 'Demo with sample links' : busy ? 'Updating…' : updated ? 'Last updated: ' + new Date(updated).toLocaleString('en-IN', day(new Date()) === day(new Date(updated)) ? { hour: 'numeric', minute: '2-digit' } : { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+  drawHeads();
+}
+$('wrap').addEventListener('scroll', () => {
+  const w = $('wrap');
+  if (w.scrollTop + w.clientHeight > w.scrollHeight - 600 && $('rows').children.length === shown) { shown += 150; draw(); }
+}, { passive: true });
+let tt;
+function toast(s, ms = 3200) { $('toast').textContent = s; $('toast').hidden = false; clearTimeout(tt); tt = setTimeout(() => $('toast').hidden = true, ms); }
+
+/* ---------- Loading and sending ---------- */
+async function load() {
+  if (busy || !token) return;
+  busy = true; draw();
+  const a = await ask({ action: 'list', token });
+  busy = false;
+  if (a.ok) { list = a.data; updated = Date.now(); mem.set('list', list); mem.set('at', updated); if ($('dAdd').open) picks(); }
+  else refused(a);
+  draw();
+}
+function refused(a) {
+  if (a.code === 'AUTH') { token = null; mem.set('token', null); askMe(true); }
+  else if (a.code === 'BLOCKED') { list = { links: [], projects: [] }; mem.set('list', list); toast(a.error, 9000); }
+  else if (a.code === 'BAD') toast(a.error, 6000);
+}
+async function send() {
+  if (sending) { again = true; return; }    // a link added while another is being sent: go round once more
+  if (!token) return;
+  sending = true; again = false;
+  try {
+    const work = () => Outbox.flush(call, (item, row) => {
+      if (row) {
+        list.links = list.links.filter(l => l.id !== row.id).concat(row);
+        if (!list.projects.some(p => low(p) === low(row.project))) list.projects.push(row.project);
+        mem.set('list', list);
+        toast('Saved ✓');
+      } else toast(item.error || 'One link was not added.', 6000);
+    });
+    const res = await (navigator.locks ? navigator.locks.request('hasiru-link-bank-send', work) : work());
+    if (res === 'auth') refused({ code: 'AUTH' });
+    if (res === 'blocked') refused({ code: 'BLOCKED', error: 'This gadget no longer has access. Please contact the office.' });
+    if (res === 'offline' && navigator.onLine) setTimeout(send, 15000);
+  } finally { queue = await Outbox.all(); sending = false; draw(); if (again) send(); }
+}
+window.addEventListener('online', () => { draw(); send().then(load); });
+window.addEventListener('offline', draw);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (queue.length) send(); if (Date.now() - updated > 120000) load(); } });
+window.addEventListener('beforeunload', e => { if (!DEMO && queue.length) e.preventDefault(); });
+
+/* ---------- Dialogs ---------- */
+const show = d => { if (!$(d).open) $(d).showModal(); };
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) e.target.closest('dialog').close();
+  else if (e.target.nodeName === 'DIALOG' && e.target.id !== 'dMe' && e.target.id !== 'dAdd') e.target.close();
+});
+const closeHead = t => `<div class="dh"><h2>${esc(t)}</h2><button type="button" class="x" data-close aria-label="Close">${ico('x')}</button></div>`;
+
+/* My details: asked once on each gadget */
+function askMe(must) {
+  needsMe = must;
+  const me = mem.get('me') || {};
+  $('mName').value = me.name || ''; $('mPhone').value = me.phone || ''; $('mEmail').value = me.email || '';
+  $('meT').textContent = must ? 'Welcome' : 'My details'; $('meP').hidden = !must; if (DEMO) $('meP').textContent = 'This is a demo: nothing you type is sent or saved in a Sheet. In the real page, these details are asked only once on each gadget.'; $('meX').hidden = must; $('meErr').textContent = '';
+  $('meGo').textContent = must ? 'Continue' : 'Save my details';
+  show('dMe');
+}
+$('dMe').addEventListener('cancel', e => { if (needsMe) e.preventDefault(); });
+$('dMe').addEventListener('close', () => { if (needsMe) show('dMe'); });
+$('me').onclick = () => askMe(!token);
+let regId = newId();
+$('fMe').onsubmit = async e => {
+  e.preventDefault();
+  if ($('meGo').disabled) return;
+  const me = { name: clean($('mName').value), phone: $('mPhone').value.replace(/[^\d+]/g, ''), email: $('mEmail').value.trim() };
+  const err = me.name.length < 2 ? 'Please enter your name.' : !/^\+?\d{10,15}$/.test(me.phone) ? 'Please enter a correct phone number (10 digits).' :
+    !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(me.email) ? 'Please enter a correct email address.' : '';
+  $('meErr').textContent = err;
+  if (err) return;
+  const was = $('meGo').textContent;
+  $('meGo').disabled = true; $('meGo').textContent = 'Saving…';
+  const a = await ask({ action: 'register', entryId: regId, code: $('mCode').value, ...me });
+  $('meGo').disabled = false; $('meGo').textContent = was;
+  if (!a.ok) { if (a.code === 'CODE') { $('codeF').hidden = false; $('mCode').focus(); } $('meErr').textContent = a.error; return; }
+  regId = newId(); token = a.data.token; needsMe = false;
+  mem.set('token', token); mem.set('me', me); await Outbox.set('token', token);
+  $('dMe').close(); toast(`Thank you, ${me.name.split(' ')[0]}`);
+  send(); load();
+};
+
+/* Add a link */
+let project = '', kind = '';                // kind: chosen by hand between Web Form and Article
+function picks() {
+  const seen = new Set(), all = [];
+  for (const p of list.projects.concat(list.links.map(l => l.project))) if (p && !seen.has(low(p))) { seen.add(low(p)); all.push(p); }
+  $('picks').innerHTML = all.concat('Other').map(p => `<button type="button" data-p="${esc(p)}" aria-pressed="${p === project}">${esc(p)}</button>`).join('');
+  $('aOther').hidden = project !== 'Other';
+}
+const twinOf = url => allRows().find(l => linkKey(l.url) === linkKey(url));
+function checkUrl(strict) {
+  const raw = $('aUrl').value.trim(), url = fixUrl(raw), twin = url && twinOf(url);
+  const auto = url && linkType(url), t = auto === 'Web Form' || auto === 'Article' ? kind || auto : auto;
+  $('det').hidden = !url;
+  if (url) $('det').innerHTML = typeHtml(t) + (t === 'Web Form' || t === 'Article' ? `<button type="button" class="swap" data-kind="${t === 'Article' ? 'Web Form' : 'Article'}">${t === 'Article' ? 'Change to Web Form' : 'Change to Article'}</button>` : '');
+  $('eUrl').textContent = twin ? `This link is already in the list as "${twin.name}".` : strict && !url ? (raw ? 'This is not a full link. Please copy it again and paste it here.' : 'Please paste the link.') : '';
+  return url && !twin ? url : '';
+}
+$('add').onclick = () => { picks(); show('dAdd'); $('aBy').focus(); };
+$('aUrl').oninput = () => { kind = ''; checkUrl(false); };
+$('det').onclick = e => { const b = e.target.closest('[data-kind]'); if (b) { kind = b.dataset.kind; checkUrl(false); } };
+$('picks').onclick = e => { const b = e.target.closest('button'); if (!b) return; project = b.dataset.p; picks(); $('ePro').textContent = ''; if (project === 'Other') $('aOther').focus(); };
+for (const [i, x] of [['aBy', 'eBy'], ['aName', 'eName'], ['aOther', 'ePro']]) $(i).addEventListener('input', () => $(x).textContent = '');
+$('fAdd').onsubmit = async e => {
+  e.preventDefault();
+  const by = clean($('aBy').value), name = clean($('aName').value), pro = project === 'Other' ? clean($('aOther').value) : project, url = checkUrl(true);
+  $('eBy').textContent = by.length < 2 ? 'Please enter your name.' : '';
+  $('eName').textContent = name.length < 2 ? 'Please enter the link or form name.' : '';
+  $('ePro').textContent = pro ? '' : project === 'Other' ? 'Please type the project name.' : 'Please choose the project.';
+  if (by.length < 2 || name.length < 2 || !pro || !url) { const f = [...$('fAdd').querySelectorAll('.err')].find(x => x.textContent); if (f) f.scrollIntoView({ block: 'center' }); return; }
+  const item = { id: newId(), by, name, url, project: pro, type: /^(Web Form|Article)$/.test(linkType(url)) && kind || linkType(url), at: Date.now() };
+  $('fAdd').reset(); project = kind = ''; $('det').hidden = true; $('dAdd').close();   // cleared first, so a double tap can't add it twice
+  try { await Outbox.put(item); } catch { $('aBy').value = by; $('aName').value = name; $('aUrl').value = url; show('dAdd'); $('ePro').textContent = 'This gadget could not keep the link. Please free some space and try again.'; return; }
+  queue = await Outbox.all(); fresh = item.id;
+  Object.assign(F, { sort: 'n', dir: 1, name: '', date: '', type: [], project: [] }); $('q').value = ''; $('qx').hidden = true; shown = Math.max(shown, allRows().length);
+  draw(); toast(navigator.onLine ? 'Saving…' : 'Kept on this gadget. It will be sent when the internet returns.', 5000);
+  const tr = $('rows').querySelector('.new'); if (tr) tr.scrollIntoView({ block: 'center' });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  if (!DEMO && navigator.serviceWorker) navigator.serviceWorker.ready.then(r => r.sync && r.sync.register('send-links')).catch(() => {});
+  send();
+};
+
+/* Waiting items */
+function drawWaiting() {
+  $('waiting').innerHTML = closeHead('Waiting to be saved') + (queue.map(q => `<div class="w" data-id="${esc(q.id)}"><b>${esc(q.name)}</b><p class="${q.error ? 'err' : 'hint'}">${esc(q.error || (navigator.onLine ? 'Sending…' : 'Will be sent when the internet returns.'))}</p>
+    ${q.error ? '<div class="row"><button class="btn" data-w="again">Try again</button><button class="btn quiet" data-w="edit">Correct it</button><button class="btn quiet" data-w="del">Remove</button></div>' : ''}</div>`).join('') || '<p class="hint">Nothing is waiting. Everything is saved.</p>');
+}
+$('wait').onclick = () => { drawWaiting(); show('dWait'); if (navigator.onLine) send().then(drawWaiting); };
+$('waiting').onclick = async e => {
+  const b = e.target.closest('[data-w]'); if (!b) return;
+  const id = b.closest('.w').dataset.id, q = queue.find(x => x.id === id); if (!q) return;
+  if (b.dataset.w === 'del' && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Yes, remove'; return; }
+  if (b.dataset.w === 'again') { delete q.error; await Outbox.put(q); }
+  else await Outbox.remove(id);
+  queue = await Outbox.all(); draw(); drawWaiting();
+  if (b.dataset.w === 'again') { await send(); drawWaiting(); }
+  if (b.dataset.w === 'edit') {
+    $('dWait').close(); $('aBy').value = q.by; $('aName').value = q.name; $('aUrl').value = q.url; kind = q.type || ''; project = 'Other'; $('aOther').value = q.project; picks(); show('dAdd'); checkUrl(false);
+  }
+};
+
+/* Share */
+const ROLES = [['reader', 'Can view'], ['commenter', 'Can comment'], ['writer', 'Can edit']];
+let sh = null;
+/* Opens Google's own sharing window for the file, with the person and the level filled in. Google decides who may share. */
+function googleShare(url, email, role) {
+  const m = url.match(/^https:\/\/(docs|drive)\.google\.com\/.*?(spreadsheets|document|presentation|forms|file|folders)\/(?:d\/)?(?!e\/)([\w-]{15,})/i);
+  if (!m) return '';
+  const base = m[2] === 'folders' ? 'https://drive.google.com/drive/folders/' + m[3] : m[2] === 'file' ? `https://drive.google.com/file/d/${m[3]}/view` : `https://docs.google.com/${m[2]}/d/${m[3]}/edit`;
+  return base + '?' + new URLSearchParams({ userstoinvite: email, sharingaction: 'manageaccess', role });
+}
+const needText = r => `Access needed: ${ROLES.find(x => x[0] === r)[1]}. If it does not open, tap "Request access". The file's owner will allow you.`;
+function openShare(l) {
+  const g = !!googleShare(l.url, '', 'reader') && l.type !== 'Google Form';
+  sh = { l, g, role: '' };
+  $('share').innerHTML = closeHead(l.name) + `<div class="det">${typeHtml(l.type)}</div>` +
+    (g ? `<div class="sec"><span class="lab" id="rl">What should they be able to do?</span><div class="picks" role="group" aria-labelledby="rl" id="roles">${ROLES.map(([r, t]) => `<button type="button" data-r="${r}" aria-pressed="false">${t}</button>`).join('')}</div><p class="err" id="rErr" role="alert"></p></div>` : '') +
+    `<div class="sec"><span class="lab">Send the link</span><div class="ways">
+      <a class="btn" data-send="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+      <a class="btn quiet" data-send="mail" href="#">Email</a>
+      <button class="btn quiet" data-send="copy">Copy link</button>${navigator.share ? '<button class="btn quiet" data-send="more">More</button>' : ''}</div>
+      ${g ? '<p class="hint">The message says which access they need. The link alone does not open the file: the owner must allow each person.</p>' : ''}</div>` +
+    (g ? `<div class="sec"><span class="lab">Are you the owner? Give access now</span>
+      <label class="fld"><b>Their Google email</b><input id="sMail" type="email" inputmode="email" autocomplete="off"></label><p class="err" id="sErr" role="alert"></p>
+      <a class="btn go" id="sGo" target="_blank" rel="noopener" href="#">Give access in Google</a><p class="hint">Google opens the file with your own Google account. If you are not allowed to share it, Google will not let you.</p></div>` : '');
+  show('dShare');
+}
+$('share').onclick = async e => {
+  const r = e.target.closest('[data-r]'), way = e.target.closest('[data-send]'), l = sh && sh.l;
+  if (r) { sh.role = r.dataset.r; $('rErr').textContent = ''; for (const b of $('roles').children) b.setAttribute('aria-pressed', b === r); return; }
+  const go = e.target.id === 'sGo';
+  if (!way && !go) return;
+  if (sh.g && !sh.role) { e.preventDefault(); $('rErr').textContent = 'Please choose view, comment or edit first.'; $('roles').scrollIntoView({ block: 'center' }); return; }
+  if (go) {
+    const mail = $('sMail').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { e.preventDefault(); $('sErr').textContent = 'Please enter their Google email.'; $('sMail').focus(); return; }
+    $('sErr').textContent = ''; e.target.href = googleShare(l.url, mail, sh.role);
+    try { await navigator.clipboard.writeText(mail); toast('Email copied too, in case Google asks for it.', 5000); } catch {}
+    return;
+  }
+  const msg = l.name + '\n' + l.url + (sh.g ? '\n\n' + needText(sh.role) : '');
+  if (way.dataset.send === 'wa') way.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  if (way.dataset.send === 'mail') way.href = `mailto:?subject=${encodeURIComponent(l.name)}&body=${encodeURIComponent(msg)}`;
+  if (way.dataset.send === 'copy') { try { await navigator.clipboard.writeText(sh.g ? msg : l.url); $('dShare').close(); toast(sh.g ? 'Link copied with the access note' : 'Link copied'); } catch { toast('Could not copy. Press and hold the Open button to copy it.'); } }
+  if (way.dataset.send === 'more') navigator.share({ title: l.name, text: msg }).catch(() => {});
+};
+$('rows').onclick = e => { if (e.target.closest('[data-share]')) { const l = allRows().find(x => x.id === e.target.closest('tr').dataset.id); if (l) openShare(l); } };
+
+/* Filters inside the headings */
+$('heads').onclick = e => { const b = e.target.closest('[data-f]'); if (b) openFilter(b.dataset.f); };
+function openFilter(k) {
+  const t = COLS.find(c => c[0] === k)[1], ab = k === 'at' ? ['Oldest first', 'Newest first'] : k === 'n' ? ['1, 2, 3 …', 'Last number first'] : ['A to Z', 'Z to A'];
+  const sorts = `<div class="fld"><b>Arrange</b><div class="picks">${ab.map((x, i) => `<button type="button" data-dir="${i ? -1 : 1}" aria-pressed="${F.sort === k && F.dir === (i ? -1 : 1)}">${x}</button>`).join('')}</div></div>`;
+  let body = '';
+  if (k === 'name') body = `<label class="fld"><b>Name has</b><input id="fName" value="${esc(F.name)}" autocomplete="off"></label>`;
+  if (k === 'at') body = `<div class="fld"><b>Show</b><div class="picks">${Object.entries({ '': 'All', ...DATES }).map(([v, x]) => `<button type="button" data-date="${v}" aria-pressed="${F.date === v}">${x}</button>`).join('')}</div></div>
+    <div class="row" id="fDates"${F.date === 'pick' ? '' : ' hidden'}><label class="fld" style="flex:1;margin:0"><b>From</b><input type="date" id="fFrom" value="${F.from}"></label><label class="fld" style="flex:1;margin:0"><b>To</b><input type="date" id="fTo" value="${F.to}"></label></div>`;
+  if (k === 'type' || k === 'project') {
+    const n = {}; allRows().forEach(l => n[l[k]] = (n[l[k]] || 0) + 1);
+    body = `<div class="fld opts"><b>Show only</b>${Object.keys(n).sort().map(v => `<label><input type="checkbox" value="${esc(v)}"${F[k].includes(v) ? ' checked' : ''}><span>${esc(v || '(blank)')}</span><span>${n[v]}</span></label>`).join('')}</div>`;
+  }
+  $('filter').innerHTML = closeHead(t) + sorts + body + `<div class="row">${k === 'n' ? '' : '<button class="btn quiet" data-reset>Clear this filter</button>'}<button class="btn" data-close>Show links</button></div>`;
+  $('filter').dataset.k = k; show('dFilter');
+}
+const redraw = () => { shown = 150; fresh = ''; $('wrap').scrollTop = 0; draw(); };
+$('filter').onclick = e => {
+  const b = e.target.closest('button'), k = $('filter').dataset.k; if (!b) return;
+  if (b.dataset.dir) { F.sort = k; F.dir = +b.dataset.dir; }
+  else if ('date' in b.dataset) F.date = b.dataset.date;
+  else if ('reset' in b.dataset) { if (k === 'name') F.name = ''; else if (k === 'at') F.date = F.from = F.to = ''; else F[k] = []; }
+  else return;
+  redraw(); openFilter(k);
+};
+$('filter').oninput = e => {
+  const k = $('filter').dataset.k;
+  if (e.target.id === 'fName') F.name = e.target.value.trim();
+  else if (e.target.id === 'fFrom') F.from = e.target.value;
+  else if (e.target.id === 'fTo') F.to = e.target.value;
+  else if (e.target.type === 'checkbox') F[k] = [...$('filter').querySelectorAll('input:checked')].map(x => x.value);
+  redraw();
+};
+$('filter').onkeydown = e => { if (e.key === 'Enter' && e.target.id === 'fName') $('dFilter').close(); };
+$('chips').onclick = e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  const { k, v } = b.dataset;
+  if (k === 'name') F.name = ''; else if (k === 'date') F.date = F.from = F.to = ''; else F[k] = F[k].filter(x => x !== v);
+  redraw();
+};
+$('empty').onclick = e => { if (e.target.closest('[data-clear]')) { Object.assign(F, { name: '', date: '', from: '', to: '', type: [], project: [] }); $('q').value = ''; $('qx').hidden = true; redraw(); } };
+$('q').oninput = () => { $('qx').hidden = !$('q').value; redraw(); };
+$('qx').onclick = () => { $('q').value = ''; $('qx').hidden = true; redraw(); $('q').focus(); };
+
+/* ---------- Demo answers: used only while EXEC_URL is empty ---------- */
+const S = { links: null, projects: ['Hasiru Shaale', 'Parisara Utsava', 'Roadside Plantation', 'Environmental Action', 'Regenerative Agriculture', 'Watershed Initiative', 'Nursery', 'Garden Department', 'Common for all'] };
+async function demo(b) {
+  await pause(b.action === 'list' ? 150 : 700);
+  if (!S.links) {
+    const g = 'https://docs.google.com/', id = n => 'SAMPLE-LINK-NOT-A-REAL-FILE-' + n;
+    S.links = [
+      ['Bills Submission Form', 'https://hasiruchikkaballapura.github.io/bills/', 'Common for all', 24],
+      ['Outreach Vehicles', 'https://hasiruchikkaballapura.github.io/Vehicle_Logs/', 'Common for all', 24],
+      ['Sapling stock register', g + 'spreadsheets/d/' + id(1) + '/edit', 'Nursery', 20],
+      ['Roadside plantation survey', g + 'spreadsheets/d/' + id(2) + '/edit', 'Roadside Plantation', 16],
+      ['School visit feedback', g + 'forms/d/' + id(3) + '/viewform', 'Hasiru Shaale', 11],
+      ['Plantation photos', 'https://drive.google.com/drive/folders/' + id(4), 'Parisara Utsava', 9],
+      ['Volunteer orientation slides', g + 'presentation/d/' + id(5) + '/edit', 'Parisara Utsava', 6],
+      ['How to plant a sapling (video)', 'https://www.youtube.com/results?search_query=how+to+plant+a+sapling', 'Common for all', 5],
+      ['Check dam notes', g + 'document/d/' + id(6) + '/edit', 'Watershed Initiative', 2],
+      ['Article on soil health', 'https://en.wikipedia.org/wiki/Soil_health', 'Regenerative Agriculture', 0]
+    ].map(([name, url, project, ago], i) => ({ id: 'demo-' + (i + 1), n: i + 1, name, url, project, type: linkType(url), at: new Date(Date.now() - ago * 864e5 - i * 36e5 / 8).toISOString() }));
+  }
+  if (b.action === 'register') return { ok: true, data: { token: 'demo' } };
+  if (b.action === 'list') return { ok: true, data: { links: [...S.links], projects: [...S.projects] } };
+  const x = b.entry, row = { id: x.id, n: S.links.length + 1, name: x.name, at: new Date(x.at).toISOString(), type: x.type || linkType(x.url), project: x.project, url: x.url };
+  S.links.push(row);
+  return { ok: true, data: row };
+}
+
+/* ---------- Start: draw from the saved copy at once, then refresh quietly ---------- */
+(async () => {
+  draw();
+  if (DEMO) { list = (await demo({ action: 'list' })).data; }
+  try { queue = await Outbox.all(); await Outbox.set('exec', EXEC_URL); if (token) await Outbox.set('token', token); } catch {}
+  draw();
+  if (!token) askMe(true); else { if (queue.length) await send(); load(); }
+  if (!DEMO && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.addEventListener('message', async () => { queue = await Outbox.all(); load(); });
+  }
+})();
+addEventListener('claude:export', e => e.detail.setRows('#rows', allRows().map(l => ({ 'Sl. No.': l.n, Name: l.name, Type: l.type, Project: l.project, Link: l.url }))));
+}
+</script>
+</body>
+</html>
