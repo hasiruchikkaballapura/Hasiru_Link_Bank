@@ -1,7 +1,7 @@
 /* Hasiru Link Bank: opens the page without internet, and sends waiting links when the internet returns (Android).
    Raise CACHE when any page file changes. */
 importScripts('outbox.js');
-const CACHE = 'hasiru-link-bank-1.1';
+const CACHE = 'hasiru-link-bank-1.2';
 const FILES = ['./', 'outbox.js', 'manifest.json', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

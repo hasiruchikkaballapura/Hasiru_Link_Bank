@@ -104,7 +104,7 @@ dialog .in{padding:20px 22px 24px}
 .other{margin-top:8px}
 .go{width:100%;margin-top:20px;min-height:54px;font-size:18px}
 .sec{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
-.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.join{margin-top:14px}.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
 .ways .btn{padding:8px 10px}
 .opts label{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.opts input{width:22px;height:22px;accent-color:var(--leaf);flex:none}
 .opts label span:last-child{margin-left:auto;color:var(--soft)}
@@ -187,7 +187,7 @@ dialog .in{padding:20px 22px 24px}
 <script>
 {
 'use strict';
-const APP_VERSION = '1.1';
+const APP_VERSION = '1.2';
 const EXEC_URL = 'https://script.google.com/macros/s/AKfycbxXSfDYSJkouIVe6-_BPCd2xyVf0e6Vh4DsXuNkqP82ht362UeSNwTWdDfLbc7Xlp3x/exec';   // the backend's address; never changes
 const DEMO = !EXEC_URL;
 const P = DEMO ? 'hl-demo-' : 'hl-';      // names of the copies kept on this gadget
@@ -483,42 +483,33 @@ $('waiting').onclick = async e => {
 /* Share */
 const ROLES = [['reader', 'Can view'], ['commenter', 'Can comment'], ['writer', 'Can edit']];
 let sh = null;
-/* Opens Google's own sharing window for the file, with the person and the level filled in. Google decides who may share. */
-function googleShare(url, email, role) {
+/* Opens Google's own sharing window for the file. The person and the level are chosen there, and Google decides who may share. */
+function googleShare(url) {
   const m = url.match(/^https:\/\/(docs|drive)\.google\.com\/.*?(spreadsheets|document|presentation|forms|file|folders)\/(?:d\/)?(?!e\/)([\w-]{15,})/i);
   if (!m) return '';
   const base = m[2] === 'folders' ? 'https://drive.google.com/drive/folders/' + m[3] : m[2] === 'file' ? `https://drive.google.com/file/d/${m[3]}/view` : `https://docs.google.com/${m[2]}/d/${m[3]}/edit`;
-  return base + '?' + new URLSearchParams({ userstoinvite: email, sharingaction: 'manageaccess', role });
+  return base + '?sharingaction=manageaccess';
 }
 const needText = r => `Access needed: ${ROLES.find(x => x[0] === r)[1]}. If it does not open, tap "Request access". The file's owner will allow you.`;
 function openShare(l) {
-  const g = !!googleShare(l.url, '', 'reader') && l.type !== 'Google Form';
+  const g = !!googleShare(l.url) && l.type !== 'Google Form';
   sh = { l, g, role: '' };
   $('share').innerHTML = closeHead(l.name) + `<div class="det">${typeHtml(l.type)}</div>` +
-    (g ? `<div class="sec"><span class="lab" id="rl">What should they be able to do?</span><div class="picks" role="group" aria-labelledby="rl" id="roles">${ROLES.map(([r, t]) => `<button type="button" data-r="${r}" aria-pressed="false">${t}</button>`).join('')}</div><p class="err" id="rErr" role="alert"></p></div>` : '') +
-    `<div class="sec"><span class="lab">Send the link</span><div class="ways">
+    (g ? `<div class="sec"><span class="lab" id="rl">Send the link: which access do they need?</span><div class="picks" role="group" aria-labelledby="rl" id="roles">${ROLES.map(([r, t]) => `<button type="button" data-r="${r}" aria-pressed="false">${t}</button>`).join('')}</div><p class="err" id="rErr" role="alert"></p></div>` : '') +
+    `<div class="${g ? 'join' : 'sec'}">${g ? '' : '<span class="lab">Send the link</span>'}<div class="ways">
       <a class="btn" data-send="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
       <a class="btn quiet" data-send="mail" href="#">Email</a>
       <button class="btn quiet" data-send="copy">Copy link</button>${navigator.share ? '<button class="btn quiet" data-send="more">More</button>' : ''}</div>
       ${g ? '<p class="hint">The message says which access they need. The link alone does not open the file: the owner must allow each person.</p>' : ''}</div>` +
     (g ? `<div class="sec"><span class="lab">Are you the owner? Give access now</span>
-      <label class="fld"><b>Their Google email</b><input id="sMail" type="email" inputmode="email" autocomplete="off"></label><p class="err" id="sErr" role="alert"></p>
-      <a class="btn go" id="sGo" target="_blank" rel="noopener" href="#">Give access in Google</a><p class="hint">Google opens the file with your own Google account. If you are not allowed to share it, Google will not let you.</p></div>` : '');
+      <a class="btn go" target="_blank" rel="noopener" href="${esc(googleShare(l.url))}">Give access in Google</a><p class="hint">Google opens the file. Add the person's email there, choose the access and tap Send. If the sharing window does not open, tap Share at the top. If you are not allowed to share the file, Google will not let you.</p></div>` : '');
   show('dShare');
 }
 $('share').onclick = async e => {
   const r = e.target.closest('[data-r]'), way = e.target.closest('[data-send]'), l = sh && sh.l;
   if (r) { sh.role = r.dataset.r; $('rErr').textContent = ''; for (const b of $('roles').children) b.setAttribute('aria-pressed', b === r); return; }
-  const go = e.target.id === 'sGo';
-  if (!way && !go) return;
+  if (!way) return;
   if (sh.g && !sh.role) { e.preventDefault(); $('rErr').textContent = 'Please choose view, comment or edit first.'; $('roles').scrollIntoView({ block: 'center' }); return; }
-  if (go) {
-    const mail = $('sMail').value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { e.preventDefault(); $('sErr').textContent = 'Please enter their Google email.'; $('sMail').focus(); return; }
-    $('sErr').textContent = ''; e.target.href = googleShare(l.url, mail, sh.role);
-    try { await navigator.clipboard.writeText(mail); toast('Email copied too, in case Google asks for it.', 5000); } catch {}
-    return;
-  }
   const msg = l.name + '\n' + l.url + (sh.g ? '\n\n' + needText(sh.role) : '');
   if (way.dataset.send === 'wa') way.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
   if (way.dataset.send === 'mail') way.href = `mailto:?subject=${encodeURIComponent(l.name)}&body=${encodeURIComponent(msg)}`;
